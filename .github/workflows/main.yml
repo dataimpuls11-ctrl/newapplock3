@@ -1,0 +1,51 @@
+name: Android Build & APK
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Find Project Directory and Build APK
+        id: build_apk
+        run: |
+          GRADLEW_PATH=$(find . -maxdepth 4 -name "gradlew" | head -n 1)
+          if [ -z "$GRADLEW_PATH" ]; then
+            echo "Error: gradlew file not found!"
+            exit 1
+          fi
+          PROJECT_DIR=$(dirname "$GRADLEW_PATH")
+          echo "Found Android project in: $PROJECT_DIR"
+          echo "project_dir=$PROJECT_DIR" >> $GITHUB_OUTPUT
+          cd "$PROJECT_DIR"
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: AppBlocker-debug
+          path: ${{ steps.build_apk.outputs.project_dir }}/app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 7
+```[cite: 2]
+
+### فوری استعمال کا طریقہ:
+1. ریپوزٹری میں `.github/workflows/build-apk.yml` فائل بنائیں یا کھولیں اور اوپر والا کوڈ پیسٹ کر کے **Commit changes** کریں۔
+2. **Actions** ٹیب میں جائیں، بائیں طرف **Android Build & APK** منتخب کریں، اور اگر خود بخود شروع نہ ہو تو **Run workflow** پر کلک کریں۔
+3. بلڈ مکمل ہونے (سبز ٹک آنے) کے بعد رن پر کلک کریں اور نیچے **Artifacts** سے `AppBlocker-debug` ڈاؤن لوڈ کر لیں۔
