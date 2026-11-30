@@ -5,7 +5,7 @@
     android:orientation="vertical"
     android:gravity="center"
     android:padding="32dp"
-    android:background="@color/design_default_color_error">
+    android:background="@color/danger">
 
     <!-- Lock icon (using built-in emoji/text; replace with a real vector drawable if desired) -->
     <TextView
@@ -51,6 +51,6 @@
         android:textSize="16sp"
         android:padding="16dp"
         android:backgroundTint="#FFFFFF"
-        android:textColor="@color/design_default_color_error" />
+        android:textColor="@color/danger" />
 
 </LinearLayout>
