@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">NightLock</string>
+    <string name="a11y_description">NightLock uses this service to notice the instant a blocked app opens during your scheduled night window and cover it right away, and to keep NightLock\'s own settings protected while a lock is running. It only reads on-screen text to recognise Settings screens about NightLock. Nothing is stored or sent anywhere.</string>
+</resources>
